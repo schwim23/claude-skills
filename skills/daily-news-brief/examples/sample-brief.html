@@ -1,327 +1,85 @@
 <!DOCTYPE html>
-<script type="application/json" id="cowork-artifact-meta">
-{
-  "name": "Daily News Brief",
-  "schemaVersion": 1,
-  "description": "Daily news brief dashboard — auto-loads the most recent brief from dailybriefs/, with a file picker to browse past briefs.",
-  "mcpTools": [
-    "mcp__workspace__bash"
-  ],
-  "mcpServerNames": [
-    "workspace"
-  ]
-}
-</script>
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily News Brief</title>
-<style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: #f8fafc;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-    color: #0f172a;
-    min-height: 100vh;
-  }
-  .header {
-    background: #0f172a;
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .header h1 { color: #38bdf8; font-size: 18px; font-weight: 700; }
-  .header .meta { color: #94a3b8; font-size: 12px; margin-top: 4px; }
-  .reload-btn {
-    background: #1e293b;
-    border: 1px solid #334155;
-    color: #94a3b8;
-    padding: 6px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 500;
-    transition: all 0.15s;
-  }
-  .reload-btn:hover { background: #334155; color: #e2e8f0; }
-  .file-bar {
-    background: #1e293b;
-    padding: 8px 24px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .file-chip {
-    background: #0f172a;
-    border: 1px solid #334155;
-    border-radius: 20px;
-    padding: 3px 12px;
-    font-size: 11px;
-    color: #64748b;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .file-chip.active { background: #0369a1; border-color: #0369a1; color: #fff; }
-  .file-chip:hover:not(.active) { border-color: #475569; color: #94a3b8; }
-  .content { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
-  .loading {
-    text-align: center;
-    padding: 60px 20px;
-    color: #64748b;
-    font-size: 14px;
-  }
-  .spinner {
-    width: 24px; height: 24px;
-    border: 2px solid #e2e8f0;
-    border-top-color: #38bdf8;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    margin: 0 auto 12px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .error { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 16px; color: #991b1b; font-size: 13px; margin: 20px 0; }
-
-  /* Markdown rendering */
-  .brief h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; }
-  .brief .subtitle { color: #64748b; font-size: 13px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #e2e8f0; }
-  .brief h2 { font-size: 15px; font-weight: 700; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin: 24px 0 14px; }
-  .brief h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; line-height: 1.4; }
-  .brief .story {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 12px;
-  }
-  .brief .story p { font-size: 14px; color: #475569; line-height: 1.65; margin: 0 0 10px; }
-  .brief .story a { font-size: 12px; color: #0369a1; text-decoration: none; font-weight: 500; }
-  .brief .story a:hover { text-decoration: underline; }
-  .brief .footer { color: #94a3b8; font-size: 12px; text-align: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
-  .brief hr { display: none; }
-
-  /* Section emoji badges */
-  .section-ai h2::before { content: "🤖 "; }
-  .section-biz h2::before { content: "💼 "; }
-  .section-world h2::before { content: "🌍 "; }
-  .section-sports h2::before { content: "🏆 "; }
-</style>
+<title>Sample Daily News Brief</title>
 </head>
-<body>
+<body style="margin:0;padding:0;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+<div style="max-width:660px;margin:0 auto;padding:24px 16px;">
 
-<div class="header">
-  <div>
-    <h1>📰 Daily News Brief</h1>
-    <div class="meta" id="brief-meta">Loading latest brief…</div>
+  <div style="background:#0f172a;border-radius:12px;padding:28px 32px;margin-bottom:24px;">
+    <h1 style="color:#38bdf8;margin:0 0 6px;font-size:22px;font-weight:700;">📰 Daily News Brief</h1>
+    <p style="color:#94a3b8;margin:0;font-size:14px;">Friday, June 6, 2026 &bull; 8 stories</p>
   </div>
-  <button class="reload-btn" onclick="loadBriefs()">↻ Refresh</button>
-</div>
-<div class="file-bar" id="file-bar"></div>
 
-<div class="content" id="content">
-  <div class="loading">
-    <div class="spinner"></div>
-    Finding latest brief…
+  <div style="margin-bottom:28px;">
+    <h2 style="font-size:15px;font-weight:700;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin:0 0 16px;">🤖 AI &amp; Tech</h2>
+
+    <div style="margin-bottom:16px;padding:16px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">Anthropic releases Claude Opus 4.7 with 1M-token context window</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">The new flagship model extends context to one million tokens and posts a 12-point gain on coding benchmarks versus 4.6. Pricing is unchanged for inputs under 200K tokens; longer contexts are tiered.</p>
+      <a href="https://example.com/anthropic-opus-47" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">VentureBeat &rarr; Read more</a>
+    </div>
+
+    <div style="margin-bottom:16px;padding:16px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">Apple debuts on-device coding agent at WWDC</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">Xcode now ships a local agent based on a 7B model fine-tuned for Swift. Apple says it runs entirely on M-series chips with no cloud round-trip, addressing privacy concerns from enterprise customers.</p>
+      <a href="https://example.com/wwdc-coding-agent" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">Ars Technica &rarr; Read more</a>
+    </div>
   </div>
+
+  <div style="margin-bottom:28px;">
+    <h2 style="font-size:15px;font-weight:700;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin:0 0 16px;">💼 Business &amp; Finance</h2>
+
+    <div style="margin-bottom:16px;padding:16px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">Fed holds rates steady, signals one cut by year-end</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">The FOMC kept the federal funds target at 4.25–4.50% for the fourth consecutive meeting. Dot plot now shows a median expectation of one 25-bp cut in 2026, down from two in March.</p>
+      <a href="https://example.com/fomc-june" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">CNBC &rarr; Read more</a>
+    </div>
+
+    <div style="margin-bottom:16px;padding:16px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">Stripe files confidential S-1 for fall IPO</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">The payments firm is targeting a $90B valuation, down from a $95B private mark last year. Goldman Sachs and Morgan Stanley are lead underwriters; pricing expected late September.</p>
+      <a href="https://example.com/stripe-s1" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">WSJ &rarr; Read more</a>
+    </div>
+  </div>
+
+  <div style="margin-bottom:28px;">
+    <h2 style="font-size:15px;font-weight:700;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin:0 0 16px;">🌍 World News</h2>
+
+    <div style="margin-bottom:16px;padding:16px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">EU AI Act enforcement begins for general-purpose models</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">Providers of foundation models over 10^25 FLOPs must now register with the EU AI Office, publish training data summaries, and demonstrate red-team results. Fines reach 3% of global revenue for noncompliance.</p>
+      <a href="https://example.com/eu-ai-act-enforcement" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">Reuters &rarr; Read more</a>
+    </div>
+
+    <div style="margin-bottom:16px;padding:16px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">Atlantic hurricane season opens with first named storm</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">NOAA upgraded its outlook to "above normal" — 17–24 named storms expected, with 4–7 reaching major hurricane status. Sea surface temperatures in the Main Development Region are running 1.2°C above the 1991–2020 average.</p>
+      <a href="https://example.com/noaa-2026-outlook" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">NYT &rarr; Read more</a>
+    </div>
+  </div>
+
+  <div style="margin-bottom:28px;">
+    <h2 style="font-size:15px;font-weight:700;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin:0 0 16px;">🏆 Sports</h2>
+
+    <div style="margin-bottom:16px;padding:16px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">Celtics take 2-0 lead in NBA Finals</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">Boston beat Oklahoma City 118-104 behind 34 points from Jayson Tatum. The Thunder shot 28% from three; SGA finished with 27 points and 9 assists. Game 3 shifts to OKC on Wednesday.</p>
+      <a href="https://example.com/finals-game-2" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">ESPN &rarr; Read more</a>
+    </div>
+
+    <div style="margin-bottom:16px;padding:16px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">French Open: Sinner advances to semifinals</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">The world No. 1 dropped just six games in a straight-sets win over Andrey Rublev. He'll face Alcaraz on Friday in what will be their fifth meeting at a Grand Slam.</p>
+      <a href="https://example.com/sinner-rublev" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">ESPN &rarr; Read more</a>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:#94a3b8;font-size:12px;margin-top:32px;border-top:1px solid #e2e8f0;padding-top:20px;">
+    Sources: Stratechery, MikeCast, Axios AM, Morning Brew, The Hustle<br>
+    <em>Sample brief &bull; Generated content for illustration only</em>
+  </p>
 </div>
-
-<script>
-const BRIEFS_DIR = '/sessions/laughing-jolly-noether/mnt/outputs/dailybriefs';
-
-let allFiles = [];
-let currentFile = null;
-
-async function callBash(cmd) {
-  const result = await window.cowork.callMcpTool('mcp__workspace__bash', { command: cmd });
-  // result may be a string or object
-  if (typeof result === 'string') return result;
-  if (result && result.content) {
-    return result.content.map(c => c.text || '').join('');
-  }
-  return String(result || '');
-}
-
-async function loadBriefs() {
-  document.getElementById('content').innerHTML = '<div class="loading"><div class="spinner"></div>Loading…</div>';
-  document.getElementById('brief-meta').textContent = 'Loading…';
-
-  try {
-    // List all md files sorted newest first
-    const listing = await callBash(`ls -1t "${BRIEFS_DIR}"/*.md 2>/dev/null || echo "NO_FILES"`);
-    const lines = listing.trim().split('\n').filter(l => l && !l.includes('NO_FILES'));
-
-    if (lines.length === 0) {
-      document.getElementById('content').innerHTML = '<div class="error">No brief files found in dailybriefs/ folder yet. Run the daily brief task to generate one.</div>';
-      document.getElementById('brief-meta').textContent = 'No briefs found';
-      return;
-    }
-
-    allFiles = lines;
-    renderFileBar(lines);
-    await loadFile(lines[0]);
-  } catch (e) {
-    document.getElementById('content').innerHTML = `<div class="error">Error loading briefs: ${e.message}</div>`;
-  }
-}
-
-function renderFileBar(files) {
-  const bar = document.getElementById('file-bar');
-  bar.innerHTML = files.map((f, i) => {
-    const name = f.split('/').pop().replace('news-brief-', '').replace('.md', '');
-    return `<div class="file-chip ${i === 0 ? 'active' : ''}" onclick="selectFile('${f}', this)">${name}</div>`;
-  }).join('');
-}
-
-async function selectFile(path, el) {
-  document.querySelectorAll('.file-chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  await loadFile(path);
-}
-
-async function loadFile(path) {
-  currentFile = path;
-  document.getElementById('content').innerHTML = '<div class="loading"><div class="spinner"></div>Reading brief…</div>';
-
-  try {
-    const raw = await callBash(`cat "${path}"`);
-    const html = renderMarkdown(raw);
-    document.getElementById('content').innerHTML = html;
-
-    // Extract date from filename for meta
-    const fname = path.split('/').pop();
-    const dateStr = fname.replace('news-brief-', '').replace('.md', '');
-    const d = new Date(dateStr + 'T12:00:00');
-    const formatted = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-    document.getElementById('brief-meta').textContent = formatted;
-  } catch (e) {
-    document.getElementById('content').innerHTML = `<div class="error">Error reading file: ${e.message}</div>`;
-  }
-}
-
-function renderMarkdown(md) {
-  // Split into lines and process
-  const lines = md.split('\n');
-  let html = '<div class="brief">';
-  let i = 0;
-  let currentSection = '';
-  let inStory = false;
-  let storyHTML = '';
-
-  function closeStory() {
-    if (inStory) { html += storyHTML + '</div>'; storyHTML = ''; inStory = false; }
-  }
-
-  while (i < lines.length) {
-    const line = lines[i];
-
-    // H1
-    if (line.startsWith('# ')) {
-      closeStory();
-      const text = line.slice(2).replace(/📰\s*/, '').replace(/— .+/, '').trim();
-      const datepart = line.match(/— (.+)$/)?.[1] || '';
-      html += `<h1>${escHtml(text)}</h1>`;
-      if (datepart) html += `<div class="subtitle">${escHtml(datepart)}</div>`;
-      i++; continue;
-    }
-
-    // blockquote (subtitle line)
-    if (line.startsWith('> ')) {
-      closeStory();
-      html += `<div class="subtitle">${escHtml(line.slice(2))}</div>`;
-      i++; continue;
-    }
-
-    // H2 - section header
-    if (line.startsWith('## ')) {
-      closeStory();
-      const text = line.slice(3).replace(/[🤖💼🌍🏆]\s*/u, '').trim();
-      currentSection = detectSection(text);
-      html += `<div class="section-${currentSection}"><h2>${escHtml(text)}</h2>`;
-      i++; continue;
-    }
-
-    // H3 - story title
-    if (line.startsWith('### ')) {
-      closeStory();
-      inStory = true;
-      storyHTML = `<div class="story"><h3>${escHtml(line.slice(4))}</h3>`;
-      i++; continue;
-    }
-
-    // Source line with link
-    if (line.startsWith('*Source:') && line.endsWith('*')) {
-      if (inStory) {
-        // Parse: *Source: Publication — [Read more](URL)*
-        const inner = line.slice(1, -1); // strip outer *
-        const match = inner.match(/Source:\s*(.+?)\s*—\s*\[Read more\]\((.+?)\)/);
-        if (match) {
-          storyHTML += `<a href="${escHtml(match[2])}" target="_blank">${escHtml(match[1])} → Read more</a>`;
-        } else {
-          storyHTML += `<span style="font-size:12px;color:#64748b">${escHtml(inner)}</span>`;
-        }
-      }
-      i++; continue;
-    }
-
-    // HR - close section
-    if (line.startsWith('---')) {
-      closeStory();
-      if (currentSection) { html += '</div>'; currentSection = ''; }
-      i++; continue;
-    }
-
-    // Footer line
-    if (line.startsWith('*Brief generated')) {
-      closeStory();
-      if (currentSection) { html += '</div>'; currentSection = ''; }
-      html += `<div class="footer">${escHtml(line.replace(/\*/g, ''))}</div>`;
-      i++; continue;
-    }
-
-    // Regular paragraph text
-    if (line.trim()) {
-      if (inStory) {
-        storyHTML += `<p>${parseInline(line)}</p>`;
-      }
-    }
-
-    i++;
-  }
-
-  closeStory();
-  if (currentSection) html += '</div>';
-  html += '</div>';
-  return html;
-}
-
-function detectSection(text) {
-  const t = text.toLowerCase();
-  if (t.includes('ai') || t.includes('tech')) return 'ai';
-  if (t.includes('business') || t.includes('finance')) return 'biz';
-  if (t.includes('world') || t.includes('news')) return 'world';
-  if (t.includes('sports')) return 'sports';
-  return 'ai';
-}
-
-function parseInline(text) {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>');
-}
-
-function escHtml(str) {
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-// Load on start
-loadBriefs();
-</script>
 </body>
 </html>
