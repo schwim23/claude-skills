@@ -32,4 +32,12 @@ The skill reads these values at runtime — set them via environment, user profi
 
 ## Example output
 
-See [`examples/sample-brief.html`](examples/sample-brief.html) for a rendered brief and [`examples/sample-brief-thumbnail.png`](examples/sample-brief-thumbnail.png) for a preview.
+Preview of a generated brief:
+
+![Sample brief preview](examples/sample-brief-thumbnail.png)
+
+- View the full HTML rendered: [htmlpreview.github.io link](https://htmlpreview.github.io/?https://github.com/schwim23/claude-skills/blob/main/skills/daily-news-brief/examples/sample-brief.html)
+- Source HTML: [`examples/sample-brief.html`](examples/sample-brief.html)
+- Raw thumbnail: [`examples/sample-brief-thumbnail.png`](examples/sample-brief-thumbnail.png)
+
+> GitHub does not render HTML files directly in the repo view — clicking the source link will show code, not the rendered page. Use the htmlpreview link above (or clone and open locally) to see the styled brief.
