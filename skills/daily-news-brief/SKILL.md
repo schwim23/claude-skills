@@ -45,6 +45,20 @@ Cap at `MAX_STORIES` total stories.
 
 Skip: unsubscribe links, tracking pixels, social profile URLs, `mailto:` links, links under 30 characters.
 
+### Authoritative source requirement (REQUIRED)
+
+**Every story in the brief must include a link to an authoritative primary source.** A story without one must be dropped — do not publish stories with missing, broken, or unverifiable URLs.
+
+An **authoritative source** is the original publisher of the news (e.g., CNBC, NYT, Reuters, WSJ, ESPN, Ars Technica, VentureBeat, Bloomberg, official company blog, government/regulator site, peer-reviewed journal). It is **not** the newsletter itself, a social post, or a third-party aggregator.
+
+Resolve URLs before publishing:
+1. **Unwrap tracking redirects** (e.g., `link.morningbrew.com/...`, `email.stratechery.com/c/...`, `click.notifications.theverge.com/...`). Call `mcp__workspace__web_fetch` and follow redirects until you reach the final publisher URL. Use the resolved URL — never the tracking URL — in the brief.
+2. **Verify the resolved URL points to an authoritative publisher.** If it lands on the newsletter's own site, a marketing page, or a non-news domain, search the newsletter text for the original citation instead.
+3. **Confirm the link is live** (HTTP 200 from `mcp__workspace__web_fetch`). If 404 or non-2xx, drop the story.
+4. **Match the link to the story.** The headline and summary must reflect what the linked article actually says — don't pair a summary from newsletter A with a link to newsletter B's article on a different angle.
+
+If a story cannot be backed by an authoritative URL after these steps, drop it and pull the next candidate. Do not fall back to linking the newsletter or omitting the link.
+
 ---
 
 ## Topic categories
@@ -74,6 +88,7 @@ Use this exact markdown format:
 ### {Headline}
 {2–3 sentence summary. Lead with the key fact. Concrete numbers/names. Under 60 words. No editorializing.}
 *Source: {Publication} — [Read more]({URL})*
+(The `{URL}` must be the resolved authoritative-publisher URL — never a tracking link or the newsletter itself.)
 
 [repeat per story]
 
@@ -143,6 +158,8 @@ Create a Gmail draft of the brief using the `create_draft` tool on the connected
       <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 8px;line-height:1.4;">{Headline}</h3>
       <p style="font-size:14px;color:#475569;line-height:1.65;margin:0 0 10px;">{Summary}</p>
       <a href="{URL}" style="font-size:12px;color:#0369a1;text-decoration:none;font-weight:500;">{Publication} &rarr; Read more</a>
+      <!-- {URL} must be the resolved authoritative-publisher URL from Phase 2, not a tracking redirect -->
+
     </div>
   </div>
   <p style="text-align:center;color:#94a3b8;font-size:12px;margin-top:32px;border-top:1px solid #e2e8f0;padding-top:20px;">
@@ -164,3 +181,5 @@ The Gmail connector does not expose a send tool — draft creation is the correc
 - **Gmail rate limits**: retry once after 2s, then continue with what was fetched.
 - **Draft creation fails**: still save the Markdown file, log the error.
 - **No Gmail connector available**: log it and stop.
+- **No authoritative source for a story**: drop that story (see "Authoritative source requirement" in Phase 2). Never publish a story without a verified primary-source link.
+- **All candidate stories fail source verification**: save no file, create no draft, log the message — better to send nothing than to send unsourced summaries.
